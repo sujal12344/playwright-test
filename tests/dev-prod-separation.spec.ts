@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { expect, test } from '@playwright/test';
 import { labelVideo } from '../helpers/video';
 
 test.describe('Dev/Prod Separation - Promotion Workflow', () => {
@@ -17,7 +17,7 @@ test.describe('Dev/Prod Separation - Promotion Workflow', () => {
         // STEP 2: Navigate to a project or notebook creation page
         // Note: Adjust this based on actual UI flow
         await page.goto('/hub/project');
-        await expect(page.getByRole('heading', { name: /Projects/i })).toBeVisible({ timeout: 10000 });
+        await expect(page.getByRole('heading', { name: /My Projects/i })).toBeVisible({ timeout: 10000 });
 
         // STEP 3: Create a new SQL notebook (or navigate to existing)
         // This assumes there's a "New Notebook" or "Add Notebook" button

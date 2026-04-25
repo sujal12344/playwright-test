@@ -1,15 +1,22 @@
-import { test, expect } from '@playwright/test';
+import { expect, test } from '@playwright/test';
 import { supabase } from '../helpers/assert-db';
 import { pollUntil } from '../helpers/poll';
 import { labelVideo } from '../helpers/video';
 
-// proj_workflow trigger is Growth+-gated — use the engineer session
+// proj_workflow trigger is Growth+-gated ï¿½ use the engineer session
 test.use({ storageState: '.auth/engineer.json' });
 
 async function resolveNotebookIds(): Promise<[string, string, string]> {
   const e1 = process.env.E2E_NOTEBOOK_ID_1;
   const e2 = process.env.E2E_NOTEBOOK_ID_2;
   const e3 = process.env.E2E_NOTEBOOK_ID_3;
+  //check if all three env vars are set and return error if any is missing
+  if (!e1 || !e2 || !e3) {
+    throw new Error(
+      'E2E setup: set E2E_NOTEBOOK_ID_1/2/3 in playwright-tests/.env.test, ' +
+      'or ensure the test org has ? 2 SQL notebooks'
+    );
+  }
   if (e1 && e2 && e3) return [e1, e2, e3];
 
   // DB fallback: find any SQL notebooks in the test org (service-role bypasses RLS)
@@ -30,7 +37,7 @@ async function resolveNotebookIds(): Promise<[string, string, string]> {
   return [ids[0], ids[1], ids[2] ?? ids[1]];
 }
 
-test.describe('proj_workflow E2E — fan-in execution + version history', () => {
+test.describe('proj_workflow E2E ï¿½ fan-in execution + version history', () => {
   test.afterEach(async ({}, testInfo) => { labelVideo(testInfo, 'A7'); });
 
   let workflowId: string;
@@ -129,16 +136,16 @@ test.describe('proj_workflow E2E — fan-in execution + version history', () => {
     expect(Array.isArray(versions)).toBe(true);
   });
 
-  test('partial retry — TODO: requires test seeding', async () => {
+  test('partial retry ï¿½ TODO: requires test seeding', async () => {
     // Scenario: mark step_1a as failed in DB, call POST /api/proj_workflow/run/{runId}/retry,
     // confirm only step_1a re-executes and step_2 re-queues when step_1a succeeds.
     // Requires a test-only DB seeding endpoint or direct Supabase injection helper.
-    test.skip(true, 'Requires test seeding mechanism — logged in AGENT_PROGRESS_LOG.md as Round 2 backlog');
+    test.skip(true, 'Requires test seeding mechanism ï¿½ logged in AGENT_PROGRESS_LOG.md as Round 2 backlog');
   });
 
   test.afterAll(async () => {
     console.log(`[A2 E2E cleanup] workflowId=${workflowId} runId=${runId}`);
-    // Best-effort cleanup — does not affect test result
+    // Best-effort cleanup ï¿½ does not affect test result
     if (workflowId) {
       try {
         await supabase

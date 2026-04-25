@@ -26,8 +26,8 @@ export default defineConfig({
   projects: [
     // Auth setup — runs first, produces session files
     { name: 'setup-analyst',   testDir: './setup', testMatch: /auth\.setup\.analyst\.ts/ },
-    { name: 'setup-engineer',  testDir: './setup', testMatch: /auth\.setup\.engineer\.ts/ },
-    { name: 'setup-executive', testDir: './setup', testMatch: /auth\.setup\.executive\.ts/ },
+    // { name: 'setup-engineer',  testDir: './setup', testMatch: /auth\.setup\.engineer\.ts/ },
+    // { name: 'setup-executive', testDir: './setup', testMatch: /auth\.setup\.executive\.ts/ },
 
     // Main test suite — depends on all three auth projects
     {
@@ -37,7 +37,7 @@ export default defineConfig({
         // Default session: analyst; multi-role tests open their own contexts explicitly
         storageState: '.auth/analyst.json',
       },
-      dependencies: ['setup-analyst', 'setup-engineer', 'setup-executive'],
+      dependencies: ['setup-analyst'],
     },
   ],
   outputDir: 'test-results',

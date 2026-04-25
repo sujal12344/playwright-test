@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { expect, test } from '@playwright/test';
 import { assertRow } from '../helpers/assert-db';
 import { pollUntil } from '../helpers/poll';
 import { labelVideo } from '../helpers/video';
@@ -11,11 +11,14 @@ test.describe('Full Alert Tracker Trigger Journey', () => {
     test.setTimeout(120000); // 2 minutes
 
     // 1. Navigate directly to the specific Alert Tracker page.
-    const alertTrackerUrl = `/hub/project/${process.env.TEST_PROJECT_ID!}?content_id=${process.env.TEST_ALERT_CONTENT_ID!}&content_type=alerts`;
+    const alertTrackerUrl = `/development/alerts`;
     await page.goto(alertTrackerUrl);
 
     // 2. Wait for the page to finish loading by checking for the main heading.
-    await expect(page.getByRole('heading', { name: 'Ecom Alert' })).toBeVisible({ timeout: 30000 });
+    const alertCard = page.getByRole('heading', { name: 'Loan Application Rejection' });
+    await expect(alertCard).toBeVisible({ timeout: 30000 });
+    await alertCard.scrollIntoViewIfNeeded();
+    await alertCard.click();
 
     // 3. Click the "Subscribe" button to open the modal.
     await page.getByRole('button', { name: 'Subscribe' }).click();

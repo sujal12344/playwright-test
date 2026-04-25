@@ -1,0 +1,283 @@
+project: playwright_testdb
+version: "1.0.1"
+temporal:
+  start_date: "2024-01-01"
+  end_date: "2026-12-31"
+global_settings:
+  null_pct: 0.02
+  fk_cache: true
+
+entities:
+  - name: atnm_user_notebook
+    source_type: database
+    volume: 1000
+    columns:
+      - {name: id, type: uuid, primary_key: true}
+      - {name: user_id, type: integer}
+      - {name: name, type: string}
+      - {name: content, type: text}
+      - {name: user_project_id, type: uuid}
+      - {name: environment, type: string}
+      - {name: published, type: boolean}
+      - {name: isDummy, type: boolean}
+      - {name: isAiGen, type: boolean}
+      - {name: pinned, type: boolean}
+
+  - name: atnm_user_sql_notebook
+    source_type: database
+    volume: 1000
+    columns:
+      - {name: id, type: uuid, primary_key: true}
+      - {name: is_deleted, type: boolean}
+
+  - name: atnm_user_projects_v1
+    source_type: database
+    volume: 1000
+    columns:
+      - {name: id, type: uuid, primary_key: true}
+      - {name: name, type: string}
+      - {name: project_type, type: string}
+      - {name: approval_status, type: string}
+      - {name: lifecycle_type, type: string}
+      - {name: environment, type: string}
+
+  - name: atnm_user_metrics
+    source_type: database
+    volume: 1000
+    columns:
+      - {name: id, type: uuid, primary_key: true}
+      - {name: name, type: string}
+      - {name: project_id, type: uuid}
+      - {name: lifecycle_state, type: string}
+
+  - name: atnm_user_dashboard
+    source_type: database
+    volume: 1000
+    columns:
+      - {name: id, type: uuid, primary_key: true}
+      - {name: user_id, type: integer}
+      - {name: user_project_id, type: uuid}
+      - {name: lifecycle_state, type: string}
+      - {name: visibility_scope, type: string}
+
+  - name: atnm_user_reports
+    source_type: database
+    volume: 1000
+    columns:
+      - {name: id, type: uuid, primary_key: true}
+      - {name: name, type: string}
+      - {name: project_id, type: uuid}
+      - {name: report_shape, type: string}
+
+  - name: atnm_sys_report_history_logs
+    source_type: database
+    volume: 1000
+    columns:
+      - {name: id, type: uuid, primary_key: true}
+      - {name: report_id, type: uuid}
+      - {name: status, type: string}
+      - {name: details, type: text}
+      - {name: created_at, type: timestamp}
+
+  - name: alert_history_logs
+    source_type: database
+    volume: 1000
+    columns:
+      - {name: id, type: uuid, primary_key: true}
+      - {name: project_id, type: uuid}
+
+  - name: atnm_sys_alert_history_logs
+    source_type: database
+    volume: 1000
+    columns:
+      - {name: id, type: uuid, primary_key: true}
+      - {name: created_at, type: timestamp}
+
+  - name: atnm_user_database
+    source_type: database
+    volume: 1000
+    columns:
+      - {name: id, type: uuid, primary_key: true}
+
+  - name: atnm_user_custom_kpi_alerts
+    source_type: database
+    volume: 1000
+    columns:
+      - {name: id, type: uuid, primary_key: true}
+      - {name: name, type: string}
+      - {name: condition_operator, type: string}
+
+  - name: atnm_user_brief
+    source_type: database
+    volume: 1000
+    columns:
+      - {name: id, type: uuid, primary_key: true}
+      - {name: title, type: string}
+      - {name: state, type: string}
+      - {name: visibility_scope, type: string}
+      - {name: description, type: text}
+
+  - name: atnm_user_brief_block
+    source_type: database
+    volume: 1000
+    columns:
+      - {name: id, type: uuid, primary_key: true}
+      - {name: brief_id, type: uuid}
+
+  - name: atnm_user_staging_notebook
+    source_type: database
+    volume: 1000
+    columns:
+      - {name: id, type: uuid, primary_key: true}
+      - {name: name, type: string}
+
+  - name: atnm_user_ingestion_pipeline
+    source_type: database
+    volume: 1000
+    columns:
+      - {name: id, type: uuid, primary_key: true}
+      - {name: is_active, type: boolean}
+
+  - name: atnm_user_data_sync_pipeline
+    source_type: database
+    volume: 1000
+    columns:
+      - {name: id, type: uuid, primary_key: true}
+      - {name: name, type: string}
+
+  - name: atnm_user_registration
+    source_type: database
+    volume: 1000
+    columns:
+      - {name: id, type: integer, primary_key: true}
+      - {name: user_email, type: email}
+
+  - name: atnm_org_user
+    source_type: database
+    volume: 1000
+    columns:
+      - {name: id, type: uuid, primary_key: true}
+      - {name: user_id, type: integer}
+      - {name: org_id, type: integer}
+      - {name: role, type: string}
+      - {name: is_removed, type: boolean}
+
+  - name: atnm_sys_invite
+    source_type: database
+    volume: 1000
+    columns:
+      - {name: id, type: uuid, primary_key: true}
+      - {name: sent_to, type: email}
+
+  - name: atnm_user_kb_documents
+    source_type: database
+    volume: 1000
+    columns:
+      - {name: id, type: uuid, primary_key: true}
+      - {name: user_id, type: integer}
+      - {name: content, type: text}
+
+  - name: atnm_user_kb_sources
+    source_type: database
+    volume: 1000
+    columns:
+      - {name: id, type: uuid, primary_key: true}
+      - {name: user_id, type: integer}
+      - {name: type, type: string}
+
+  - name: atnm_sys_product_plans
+    source_type: database
+    volume: 10
+    columns:
+      - {name: id, type: uuid, primary_key: true}
+      - {name: plan_tier, type: string}
+      - {name: ai_query_limit, type: integer}
+
+  - name: atnm_sys_ai_usage
+    source_type: database
+    volume: 1000
+    columns:
+      - {name: id, type: uuid, primary_key: true}
+      - {name: user_id, type: integer}
+      - {name: org_id, type: integer}
+      - {name: period_start, type: date}
+      - {name: ai_queries_used, type: integer}
+
+  - name: atnm_sys_audit_log
+    source_type: database
+    volume: 1000
+    columns:
+      - {name: id, type: uuid, primary_key: true}
+      - {name: action_type, type: string}
+      - {name: action, type: string}
+      - {name: org_id, type: integer}
+      - {name: resource_id, type: uuid}
+      - {name: created_at, type: timestamp}
+
+  - name: atnm_user_proj_workflow_dag
+    source_type: database
+    volume: 1000
+    columns:
+      - {name: id, type: uuid, primary_key: true}
+
+  - name: atnm_agent_session
+    source_type: database
+    volume: 1000
+    columns:
+      - {name: id, type: uuid, primary_key: true}
+
+  - name: atnm_agent_session_step
+    source_type: database
+    volume: 1000
+    columns:
+      - {name: id, type: uuid, primary_key: true}
+      - {name: session_id, type: uuid}
+
+  - name: atnm_sys_agent_api_key
+    source_type: database
+    volume: 100
+    columns:
+      - {name: id, type: uuid, primary_key: true}
+
+  - name: atnm_chat_threads
+    source_type: database
+    volume: 1000
+    columns:
+      - {name: id, type: uuid, primary_key: true}
+      - {name: mode, type: string}
+      - {name: project_id, type: uuid}
+
+  - name: atnm_chat_messages
+    source_type: database
+    volume: 10000
+    columns:
+      - {name: id, type: uuid, primary_key: true}
+      - {name: thread_id, type: uuid}
+
+  - name: atnm_sys_dashboard_scheduling_requests
+    source_type: database
+    volume: 1000
+    columns:
+      - {name: request_id, type: uuid, primary_key: true}
+      - {name: dashboard_id, type: uuid}
+      - {name: status, type: string}
+      - {name: requested_at, type: timestamp}
+
+  - name: atnm_sys_notification
+    source_type: database
+    volume: 1000
+    columns:
+      - {name: id, type: uuid, primary_key: true}
+      - {name: object_id, type: uuid}
+      - {name: notification_type, type: string}
+      - {name: recipient_user_id, type: integer}
+      - {name: created_at, type: timestamp}
+
+  - name: atnm_sys_dashboard_executive_reviews
+    source_type: database
+    volume: 1000
+    columns:
+      - {name: review_id, type: uuid, primary_key: true}
+      - {name: dashboard_id, type: uuid}
+      - {name: status, type: string}
+      - {name: requested_at, type: timestamp}
